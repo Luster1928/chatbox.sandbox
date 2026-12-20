@@ -1,6 +1,30 @@
 const chatForm = document.getElementById("chat-form");
 const userInput = document.getElementById("user-input");
 const chatLog = document.getElementById("chat-log");
+const avatar = document.getElementById("avatar");
+const avatarFace = avatar.querySelector(".avatar-face");
+const avatarStatus = document.getElementById("avatar-status");
+
+let moodTimer;
+
+function setAvatarMood(mood) {
+  avatar.classList.remove("is-thinking", "is-talking");
+  clearTimeout(moodTimer);
+
+  if (mood === "thinking") {
+    avatar.classList.add("is-thinking");
+    avatarFace.textContent = "・_・";
+    avatarStatus.textContent = "Thinking...";
+  } else if (mood === "talking") {
+    avatar.classList.add("is-talking");
+    avatarFace.textContent = "^▽^";
+    avatarStatus.textContent = "Replied!";
+    moodTimer = setTimeout(() => setAvatarMood("idle"), 1500);
+  } else {
+    avatarFace.textContent = "•‿•";
+    avatarStatus.textContent = "Ready to chat!";
+  }
+}
 
 function addMessage(text, sender) {
   const bubble = document.createElement("div");
@@ -11,15 +35,16 @@ function addMessage(text, sender) {
 }
 
 chatForm.addEventListener("submit", (event) => {
-  event.preventDefault(); // keeps the page from refreshing
+  event.preventDefault();
   const text = userInput.value.trim();
   if (!text) return;
 
   addMessage(text, "user");
   userInput.value = "";
+  setAvatarMood("thinking");
 
-  // Pretend bot reply for testing!
   setTimeout(() => {
     addMessage(`You said: "${text}"`, "bot");
-  }, 400);
+    setAvatarMood("talking");
+  }, 600);
 });
