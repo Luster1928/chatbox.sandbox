@@ -3,44 +3,39 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Chatbox Sandbox</title>
+  <title>Muse's Cozy Room</title>
   <link rel="stylesheet" href="styles.css">
   <link rel="apple-touch-icon" href="assets/MuseGIF/icon.png">
   <link rel="icon" type="image/png" href="assets/MuseGIF/icon.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
 </head>
 <body>
-  <div class="chat-container">
-    <header class="chat-header">
-      <h1>Chatbox Sandbox</h1>
-    </header>
-      <section class="avatar-stage">
-        <img
-          id="avatar-img"
-          class="avatar-img"
-          src="assets/MuseGIF/newspaper.gif"
-          alt="Fluffy sandbox avatar"
-        />
-        <p id="avatar-status" class="avatar-status">Ready to chat!</p>
-      </section>     
-
-    <main id="chat-log" class="chat-log">
-      <div class="message bot">
-        Hello! Your chat interface is set up and ready to customize.
+  <main class="room">
+    <!-- Muse standing in the room with a floating speech bubble -->
+    <div id="muse-actor" class="muse-actor">
+      <div id="speech-bubble" class="speech-bubble" aria-live="polite">
+        Welcome to my cozy room!
       </div>
-    </main>
+      <img
+        id="avatar-img"
+        class="avatar-img"
+        src="assets/MuseGIF/newspaper.gif"
+        alt="Muse in the cozy room"
+      />
+    </div>
 
-    <form id="chat-form" class="chat-form">
+    <!-- Slim floating input bar at the bottom -->
+    <form id="chat-form" class="chat-bar">
       <input
         type="text"
         id="user-input"
-        placeholder="Type a message..."
+        placeholder="Say something to Muse..."
         autocomplete="off"
         required
-      >
+      />
       <button type="submit">Send</button>
     </form>
-  </div>
+  </main>
 
   <script src="script.js"></script>
 </body>

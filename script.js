@@ -1,27 +1,32 @@
 const chatForm = document.getElementById("chat-form");
 const userInput = document.getElementById("user-input");
-const chatLog = document.getElementById("chat-log");
+const museActor = document.getElementById("muse-actor");
 const avatarImg = document.getElementById("avatar-img");
-const avatarStatus = document.getElementById("avatar-status");
+const speechBubble = document.getElementById("speech-bubble");
 
-// 1) YOUR GIF CLOSET (all 8 files in assets/MuseGIF/)
+// 1) YOUR GIF CLOSET (in assets/MuseGIF/)
 const AVATARS = {
-  newspaper: { src: "assets/MuseGIF/newspaper.gif", label: "Reading the news..." },
-  typing: { src: "assets/MuseGIF/typing.gif", label: "Listening..." },
-  dash: { src: "assets/MuseGIF/dash.gif", label: "On it!" },
-  excited: { src: "assets/MuseGIF/excited.gif", label: "Yay!" },
-  heart: { src: "assets/MuseGIF/heart.gif", label: "Sending love!" },
-  bow: { src: "assets/MuseGIF/bow.gif", label: "With respect!" },
-  idea: { src: "assets/MuseGIF/idea.gif", label: "Hmm, good thought!" },
-  wave: { src: "assets/MuseGIF/wave.gif", label: "Hi there!" }
+  newspaper: "assets/MuseGIF/newspaper.gif",
+  typing: "assets/MuseGIF/typing.gif",
+  dash: "assets/MuseGIF/dash.gif",
+  excited: "assets/MuseGIF/excited.gif",
+  heart: "assets/MuseGIF/heart.gif",
+  bow: "assets/MuseGIF/bow.gif",
+  idea: "assets/MuseGIF/idea.gif",
+  wave: "assets/MuseGIF/wave.gif",
+  walk: "assets/MuseGIF/walk.gif",
+  tea: "assets/MuseGIF/tea.gif",
+  hug: "assets/MuseGIF/hug.gif",
+  guide: "assets/MuseGIF/guide.gif"
 };
 
 // 2) STAGE CUE SHEET
 const STAGE_MAP = {
-  idle: "newspaper", // resting
-  typing: "typing",  // while you type
-  sending: "dash",   // right after you press Send
-  replied: "excited" // default reply mood
+  idle: "newspaper",
+  typing: "typing",
+  sending: "dash",
+  replied: "excited",
+  walk: "walk"
 };
 
 // 3) KEYWORD REACTIONS
@@ -32,9 +37,24 @@ const KEYWORD_REACTIONS = [
     reply: "Aww, thank you! Sending lots of hearts back!"
   },
   {
+    words: ["hug", "comfort", "miss", "sad"],
+    mood: "hug",
+    reply: "Come here—big warm hug!"
+  },
+  {
+    words: ["tea", "coffee", "drink", "break", "snack", "relax"],
+    mood: "tea",
+    reply: "Let's take a cozy tea break together."
+  },
+  {
+    words: ["help", "guide", "show", "how", "tour"],
+    mood: "guide",
+    reply: "Right this way! Tell me anything and I'll react."
+  },
+  {
     words: ["wrong", "incorrect", "sorry", "bye"],
     mood: "bow",
-    reply: "Thank you for letting me know—taking a polite bow!"
+    reply: "Thank you for telling me—taking a polite bow!"
   },
   {
     words: ["idea", "suggestion", "know"],
@@ -44,43 +64,83 @@ const KEYWORD_REACTIONS = [
   {
     words: ["hi", "hello", "hey", "good morning"],
     mood: "wave",
-    reply: "Hi there! *waves*"
+    reply: "Hi there! Welcome to my room!"
   },
   {
-    words: ["run", "hurry", "fast", "dash", "go"],
+    words: ["run", "hurry", "fast", "dash", "walk"],
     mood: "dash",
-    reply: "Zooming right over!"
-  },
-  {
-    words: ["code", "work", "type", "laptop", "study"],
-    mood: "typing",
-    reply: "Tip-tapping away on the laptop!"
+    reply: "Zooming across the room!"
   }
 ];
 
-// Preload all 8 GIFs so switching feels instant
-Object.values(AVATARS).forEach(({ src }) => {
+// Preload all GIFs so mood switches feel instant
+Object.values(AVATARS).forEach((src) => {
   const img = new Image();
   img.src = src;
 });
 
 let moodTimer;
+let bubbleTimer;
+let roamTimer;
 let currentMood = "";
+let currentX = 62; // horizontal % in the open floor area
+let isBusy = false;
 
-function playAvatar(moodName, autoResetMs = 0) {
-  clearTimeout(moodTimer);
-  const chosenKey = AVATARS[moodName] ? moodName : STAGE_MAP.idle;
-  const next = AVATARS[chosenKey];
-
-  if (currentMood !== chosenKey) {
-    avatarImg.src = next.src;
-    currentMood = chosenKey;
+function setMood(moodName) {
+  const key = AVATARS[moodName] ? moodName : STAGE_MAP.idle;
+  if (currentMood !== key) {
+    avatarImg.src = AVATARS[key];
+    currentMood = key;
   }
-  avatarStatus.textContent = next.label;
+}
 
-  if (autoResetMs > 0) {
-    moodTimer = setTimeout(() => playAvatar(STAGE_MAP.idle), autoResetMs);
+function showSpeech(text, durationMs = 4200) {
+  clearTimeout(bubbleTimer);
+  speechBubble.textContent = text;
+  speechBubble.classList.add("visible");
+
+  if (durationMs > 0) {
+    bubbleTimer = setTimeout(() => {
+      speechBubble.classList.remove("visible");
+    }, durationMs);
   }
+}
+
+function moveMuseTo(targetX) {
+  const clamped = Math.max(46, Math.min(78, targetX));
+  avatarImg.classList.toggle("facing-left", clamped < currentX);
+  currentX = clamped;
+  museActor.style.left = `${clamped}%`;
+}
+
+function startGentleRoaming() {
+  clearTimeout(roamTimer);
+  roamTimer = setTimeout(() => {
+    if (isBusy) {
+      startGentleRoaming();
+      return;
+    }
+
+    // Occasionally stroll across the open floor, otherwise read or sip tea
+    const roll = Math.random();
+    if (roll < 0.45) {
+      const nextX = 48 + Math.random() * 28;
+      setMood(STAGE_MAP.walk);
+      moveMuseTo(nextX);
+      setTimeout(() => {
+        if (!isBusy) {
+          avatarImg.classList.remove("facing-left");
+          setMood(STAGE_MAP.idle);
+        }
+      }, 2200);
+    } else if (roll < 0.7) {
+      setMood("tea");
+    } else {
+      setMood(STAGE_MAP.idle);
+    }
+
+    startGentleRoaming();
+  }, 6500);
 }
 
 function findReaction(text) {
@@ -96,22 +156,24 @@ function findReaction(text) {
   };
 }
 
-function addMessage(text, sender) {
-  const bubble = document.createElement("div");
-  bubble.className = `message ${sender}`;
-  bubble.textContent = text;
-  chatLog.appendChild(bubble);
-  chatLog.scrollTop = chatLog.scrollHeight;
-}
-
-// Start with idle pose (newspaper)
-playAvatar(STAGE_MAP.idle);
+// Initial greeting!
+setMood(STAGE_MAP.idle);
+showSpeech("Welcome to my cozy room!", 4000);
+startGentleRoaming();
 
 userInput.addEventListener("input", () => {
+  clearTimeout(moodTimer);
   if (userInput.value.trim().length > 0) {
-    playAvatar(STAGE_MAP.typing, 2000);
+    isBusy = true;
+    avatarImg.classList.remove("facing-left");
+    setMood(STAGE_MAP.typing);
+    moodTimer = setTimeout(() => {
+      isBusy = false;
+      setMood(STAGE_MAP.idle);
+    }, 2500);
   } else {
-    playAvatar(STAGE_MAP.idle);
+    isBusy = false;
+    setMood(STAGE_MAP.idle);
   }
 });
 
@@ -120,13 +182,21 @@ chatForm.addEventListener("submit", (event) => {
   const text = userInput.value.trim();
   if (!text) return;
 
-  addMessage(text, "user");
+  clearTimeout(moodTimer);
+  isBusy = true;
   userInput.value = "";
-  playAvatar(STAGE_MAP.sending);
+  avatarImg.classList.remove("facing-left");
+  setMood(STAGE_MAP.sending);
+  showSpeech("...", 0);
 
   const reaction = findReaction(text);
   setTimeout(() => {
-    addMessage(reaction.reply, "bot");
-    playAvatar(reaction.mood, 2500);
-  }, 900);
+    setMood(reaction.mood);
+    showSpeech(reaction.reply, 4500);
+
+    moodTimer = setTimeout(() => {
+      isBusy = false;
+      setMood(STAGE_MAP.idle);
+    }, 3500);
+  }, 850);
 });
