@@ -200,3 +200,48 @@ chatForm.addEventListener("submit", (event) => {
     }, 3500);
   }, 850);
 });
+// 4) CLICKABLE ICON BUTTON REACTIONS
+const iconButtons = document.querySelectorAll(".icon-btn");
+
+const ICON_REACTIONS = {
+  shortcake: {
+    mood: "tea",
+    reply: "Ooh, strawberry shortcake and tea time! Take a cozy bite."
+  },
+  gift: {
+    mood: "excited",
+    reply: "A surprise gift?! Thank you, I'm so excited to open it!"
+  },
+  mail: {
+    mood: "heart",
+    reply: "A sweet little note! I'll keep this letter somewhere safe."
+  },
+  hourcandle: {
+    mood: "hug",
+    reply: "Let's pause for a quiet, glowing break together. Big hug!"
+  },
+  lightbulb: {
+    mood: "idea",
+    reply: "Ooh, a spark of inspiration! What fun idea are we trying next?"
+  }
+};
+
+iconButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    const action = button.dataset.action;
+    const reaction = ICON_REACTIONS[action];
+    if (!reaction) return;
+
+    clearTimeout(moodTimer);
+    isBusy = true;
+    avatarImg.classList.remove("facing-left");
+    setMood(reaction.mood);
+    showSpeech(reaction.reply, 4500);
+
+    moodTimer = setTimeout(() => {
+      isBusy = false;
+      setMood(STAGE_MAP.idle);
+    }, 4500);
+  });
+});
+
