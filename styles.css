@@ -75,6 +75,24 @@ html, body {
   transition: opacity 0.25s ease, transform 0.25s ease;
 }
 
+.speech-bubble {
+  position: relative;
+  max-width: min(870px, 90vw);
+  margin-bottom: 30px;
+  padding: 33px 48px;
+  background-color: rgba(255, 252, 246, 0.96);
+  color: #3d332a;
+  border: 6px solid #9ab08e;
+  border-radius: 54px;
+  font-size: 2.85rem;
+  font-weight: 500;
+  line-height: 1.3;
+  text-align: center;
+  box-shadow: 0 12px 28px rgba(61, 51, 42, 0.18);
+  opacity: 0;
+  transform: translateY(8px) scale(0.95);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
 .speech-bubble.visible {
   opacity: 1;
   transform: translateY(0) scale(1);
@@ -83,10 +101,10 @@ html, body {
 .speech-bubble::after {
   content: "";
   position: absolute;
-  bottom: -10px;
+  bottom: -30px;
   left: 50%;
   transform: translateX(-50%);
-  border-width: 10px 9px 0;
+  border-width: 30px 27px 0;
   border-style: solid;
   border-color: rgba(255, 252, 246, 0.96) transparent transparent;
 }
@@ -144,34 +162,34 @@ html, body {
 }
 
 /* Floating cozy icon dock in the top-right corner */
-.icon-dock {
-  position: fixed;
-  top: max(18px, env(safe-area-inset-top));
-  right: max(18px, env(safe-area-inset-right));
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 10px;
-  background-color: rgba(255, 250, 243, 0.86);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(154, 176, 142, 0.55);
-  border-radius: 999px;
-  box-shadow: 0 8px 24px rgba(56, 42, 28, 0.16);
-  z-index: 20;
+.speech-bubble {
+  position: relative;
+  max-width: min(870px, 90vw);
+  margin-bottom: 30px;
+  padding: 33px 48px;
+  background-color: rgba(255, 252, 246, 0.96);
+  color: #3d332a;
+  border: 6px solid #9ab08e;
+  border-radius: 54px;
+  font-size: 2.85rem;
+  font-weight: 500;
+  line-height: 1.3;
+  text-align: center;
+  box-shadow: 0 12px 28px rgba(61, 51, 42, 0.18);
+  opacity: 0;
+  transform: translateY(8px) scale(0.95);
+  transition: opacity 0.25s ease, transform 0.25s ease;
 }
 
-.icon-btn {
-  width: 44px;
-  height: 44px;
-  padding: 6px;
-  border: 1px solid transparent;
-  border-radius: 50%;
-  background: transparent;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+.speech-bubble::after {
+  content: "";
+  position: absolute;
+  bottom: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 30px 27px 0;
+  border-style: solid;
+  border-color: rgba(255, 252, 246, 0.96) transparent transparent;
 }
 
 .icon-btn:hover {
@@ -200,69 +218,101 @@ html, body {
 
 /* iPad / tablet screens */
 @media (max-width: 1024px) {
-  .room {
-    background-position: 60% bottom;
+  .speech-bubble {
+    max-width: min(680px, 88vw);
+    padding: 24px 36px;
+    border-width: 4px;
+    border-radius: 40px;
+    font-size: 2.1rem;
+    margin-bottom: 22px;
+  }
+.speech-bubble.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+  .speech-bubble::after {
+    bottom: -22px;
+    border-width: 22px 20px 0;
   }
 
-  .muse-actor {
-    bottom: 10%;
-    left: 60%;
-  }
+.icon-dock {
+  position: fixed;
+  top: max(18px, env(safe-area-inset-top));
+  right: max(18px, env(safe-area-inset-right));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 16px;
+  padding: 0;
+  max-width: calc(100% - 36px);
+  background: transparent;
+  backdrop-filter: none;
+  border: none;
+  box-shadow: none;
+  z-index: 20;
+}
 
-  .avatar-img {
-    height: clamp(260px, 46vh, 480px);
-  }
-    .icon-dock {
-    top: max(14px, env(safe-area-inset-top));
-    right: max(14px, env(safe-area-inset-right));
-    gap: 6px;
-    padding: 6px 8px;
-  }
-
-  .icon-btn {
-    width: 40px;
-    height: 40px;
-    padding: 5px;
-  }
+.icon-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 6px 10px rgba(61, 51, 42, 0.25));
+}
 
 }
 
 /* iPhone / narrow vertical screens */
 @media (max-width: 640px) {
-  .room {
-    background-image:
-      url("assets/Background/room-bg-mobile.jpg"),
-      url("assets/Background/room-bg.jpg");
-    background-position: center bottom;
-  }
-
-  .muse-actor {
-    bottom: 12%;
-    left: 50%;
-  }
-
-  .avatar-img {
-    height: clamp(240px, 42vh, 380px);
-  }
-
   .speech-bubble {
-    max-width: 82vw;
-    font-size: 0.9rem;
+    max-width: 92vw;
+    padding: 18px 24px;
+    border-width: 3px;
+    border-radius: 28px;
+    font-size: clamp(1.35rem, 6vw, 2rem);
+    margin-bottom: 18px;
   }
-    .icon-dock {
-    top: max(12px, env(safe-area-inset-top));
-    right: auto;
-    left: 50%;
-    transform: translateX(-50%);
-    gap: 6px;
-    padding: 6px 10px;
-    max-width: calc(100% - 24px);
+.speech-bubble.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+  .speech-bubble::after {
+    bottom: -18px;
+    border-width: 18px 16px 0;
   }
 
-  .icon-btn {
-    width: 38px;
-    height: 38px;
-    padding: 5px;
-  }
+.icon-dock {
+  position: fixed;
+  top: max(18px, env(safe-area-inset-top));
+  right: max(18px, env(safe-area-inset-right));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 16px;
+  padding: 0;
+  max-width: calc(100% - 36px);
+  background: transparent;
+  backdrop-filter: none;
+  border: none;
+  box-shadow: none;
+  z-index: 20;
+}
+
+.icon-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 6px 10px rgba(61, 51, 42, 0.25));
+}
+
 
 }

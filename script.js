@@ -210,7 +210,7 @@ const ICON_REACTIONS = {
   },
   gift: {
     mood: "excited",
-    reply: "A surprise gift?! Thank you, I'm so excited to open it!"
+    reply: "A surprise gift?! That sounds like a good plan!"
   },
   mail: {
     mood: "heart",
@@ -218,11 +218,11 @@ const ICON_REACTIONS = {
   },
   hourcandle: {
     mood: "hug",
-    reply: "Let's pause for a quiet, glowing break together. Big hug!"
+    reply: "💕"
   },
   lightbulb: {
     mood: "idea",
-    reply: "Ooh, a spark of inspiration! What fun idea are we trying next?"
+    reply: "What fun idea are we trying next?"
   }
 };
 
