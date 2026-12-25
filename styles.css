@@ -9,7 +9,7 @@ html, body {
   height: 100%;
   overflow: hidden;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  background-color: #2b2622;
+  background-color: #f3e6d6;
 }
 
 .room {
@@ -18,7 +18,7 @@ html, body {
   height: 100vh;
   height: 100dvh;
   background:
-    url("assets/Background/room-bg.jpg") center bottom / cover no-repeat,
+    url("assets/Background/room-bg.webp") center bottom / cover no-repeat,
     linear-gradient(180deg, #f3e6d6 0%, #d8c2a6 100%);
   overflow: hidden;
 }
@@ -41,13 +41,7 @@ html, body {
   width: auto;
   object-fit: contain;
   user-select: none;
-  filter:
-    brightness(0.90)
-    sepia(0.70)
-    hue-rotate(-6deg)
-    saturate(1.18)
-    contrast(1.02)
-    drop-shadow(0 14px 20px rgba(105, 70, 38, 0.30));
+    filter: drop-shadow(0 14px 20px rgba(105, 70, 38, 0.30));
   transition: transform 0.2s ease;
 }
 
@@ -233,8 +227,7 @@ html, body {
 @media (max-width: 640px) {
   .room {
     background-image:
-      url("assets/Background/room-bg-mobile.jpg"),
-      url("assets/Background/room-bg.jpg");
+      url("assets/Background/room-bg-mobile.webp"),
     background-position: center bottom;
   }
 

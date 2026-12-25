@@ -6,18 +6,18 @@ const speechBubble = document.getElementById("speech-bubble");
 
 // 1) YOUR GIF CLOSET (in assets/MuseGIF/)
 const AVATARS = {
-  newspaper: "assets/MuseGIF/newspaper.gif",
-  typing: "assets/MuseGIF/typing.gif",
-  dash: "assets/MuseGIF/dash.gif",
-  excited: "assets/MuseGIF/excited.gif",
-  heart: "assets/MuseGIF/heart.gif",
-  bow: "assets/MuseGIF/bow.gif",
-  idea: "assets/MuseGIF/idea.gif",
-  wave: "assets/MuseGIF/wave.gif",
-  walk: "assets/MuseGIF/walk.gif",
-  tea: "assets/MuseGIF/tea.gif",
-  hug: "assets/MuseGIF/hug.gif",
-  guide: "assets/MuseGIF/guide.gif"
+  newspaper: "assets/MuseGIF/newspaper.webp",
+  typing: "assets/MuseGIF/typing.webp",
+  dash: "assets/MuseGIF/dash.webp",
+  excited: "assets/MuseGIF/excited.webp",
+  heart: "assets/MuseGIF/heart.webp",
+  bow: "assets/MuseGIF/bow.webp",
+  idea: "assets/MuseGIF/idea.webp",
+  wave: "assets/MuseGIF/wave.webp",
+  walk: "assets/MuseGIF/walk.webp",
+  tea: "assets/MuseGIF/tea.webp",
+  hug: "assets/MuseGIF/hug.webp",
+  guide: "assets/MuseGIF/guide.webp"
 };
 
 // 2) STAGE CUE SHEET
@@ -29,10 +29,14 @@ const STAGE_MAP = {
   walk: "walk"
 };
 
-// Preload all GIFs so mood switches feel instant
-Object.values(AVATARS).forEach((src) => {
-  const img = new Image();
-  img.src = src;
+// Quietly preload the rest of Muse's GIFs after the room finishes opening
+window.addEventListener("load", () => {
+  setTimeout(() => {
+    Object.values(AVATARS).forEach((src) => {
+      const img = new Image();
+      img.src = src;
+    });
+  }, 1500);
 });
 
 let moodTimer;
