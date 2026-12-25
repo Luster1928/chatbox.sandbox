@@ -29,50 +29,6 @@ const STAGE_MAP = {
   walk: "walk"
 };
 
-// 3) KEYWORD REACTIONS
-const KEYWORD_REACTIONS = [
-  {
-    words: ["thank", "love", "cute"],
-    mood: "heart",
-    reply: "Aww, thank you! Sending lots of hearts back!"
-  },
-  {
-    words: ["hug", "comfort", "miss", "sad"],
-    mood: "hug",
-    reply: "Come here—big warm hug!"
-  },
-  {
-    words: ["tea", "coffee", "drink", "break", "snack", "relax"],
-    mood: "tea",
-    reply: "Let's take a cozy tea break together."
-  },
-  {
-    words: ["help", "guide", "show", "how", "tour"],
-    mood: "guide",
-    reply: "Right this way! Tell me anything and I'll react."
-  },
-  {
-    words: ["wrong", "incorrect", "sorry", "bye"],
-    mood: "bow",
-    reply: "Thank you for telling me—taking a polite bow!"
-  },
-  {
-    words: ["idea", "suggestion", "know"],
-    mood: "idea",
-    reply: "Ooh, let me think about that idea!"
-  },
-  {
-    words: ["hi", "hello", "hey", "good morning"],
-    mood: "wave",
-    reply: "Hi there! Welcome to my room!"
-  },
-  {
-    words: ["run", "hurry", "fast", "dash", "walk"],
-    mood: "dash",
-    reply: "Zooming across the room!"
-  }
-];
-
 // Preload all GIFs so mood switches feel instant
 Object.values(AVATARS).forEach((src) => {
   const img = new Image();
@@ -143,19 +99,6 @@ function startGentleRoaming() {
   }, 6500);
 }
 
-function findReaction(text) {
-  const lower = text.toLowerCase();
-  const match = KEYWORD_REACTIONS.find((rule) =>
-    rule.words.some((word) => lower.includes(word))
-  );
-  if (match) return match;
-
-  return {
-    mood: STAGE_MAP.replied,
-    reply: `You said: "${text}"`
-  };
-}
-
 // Initial greeting!
 setMood(STAGE_MAP.idle);
 showSpeech("Welcome to my cozy room!", 4000);
@@ -177,7 +120,7 @@ userInput.addEventListener("input", () => {
   }
 });
 
-chatForm.addEventListener("submit", (event) => {
+chatForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   const text = userInput.value.trim();
   if (!text) return;
@@ -189,16 +132,16 @@ chatForm.addEventListener("submit", (event) => {
   setMood(STAGE_MAP.sending);
   showSpeech("...", 0);
 
-  const reaction = findReaction(text);
-  setTimeout(() => {
-    setMood(reaction.mood);
-    showSpeech(reaction.reply, 4500);
+  // Ask our waiter (api.js) for Muse's mood and reply
+  const reaction = await askMuse(text);
 
-    moodTimer = setTimeout(() => {
-      isBusy = false;
-      setMood(STAGE_MAP.idle);
-    }, 3500);
-  }, 850);
+  setMood(reaction.mood);
+  showSpeech(reaction.reply, 4500);
+
+  moodTimer = setTimeout(() => {
+    isBusy = false;
+    setMood(STAGE_MAP.idle);
+  }, 3500);
 });
 // 4) CLICKABLE ICON BUTTON REACTIONS
 const iconButtons = document.querySelectorAll(".icon-btn");
