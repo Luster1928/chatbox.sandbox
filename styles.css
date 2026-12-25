@@ -215,6 +215,66 @@ html, body {
 .chat-bar button[type="submit"]:active {
   transform: scale(0.97);
 }
+/* Time-of-Day lighting filter (sits behind Muse, above the room photo) */
+.mood-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background: transparent;
+  transition: background 0.8s ease;
+}
+
+.mood-overlay.sunset {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 166, 94, 0.28) 0%,
+    rgba(255, 132, 74, 0.16) 55%,
+    rgba(168, 92, 62, 0.18) 100%
+  );
+}
+
+.mood-overlay.night {
+  background: radial-gradient(
+    circle at 38% 58%,
+    rgba(255, 206, 130, 0.16) 0%,
+    rgba(36, 46, 92, 0.42) 55%,
+    rgba(22, 28, 60, 0.56) 100%
+  );
+}
+
+/* Keep Muse & her speech bubble cleanly above the lighting sheet */
+.muse-actor {
+  z-index: 2;
+}
+
+/* Cozy cream-and-sage Day/Sunset/Night pill in the top-left corner */
+.mood-toggle {
+  position: fixed;
+  top: max(16px, env(safe-area-inset-top));
+  left: max(16px, env(safe-area-inset-left));
+  padding: 9px 16px;
+  border: 1px solid rgba(154, 176, 142, 0.6);
+  border-radius: 999px;
+  background-color: rgba(255, 250, 243, 0.88);
+  backdrop-filter: blur(10px);
+  color: #3d332a;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(56, 42, 28, 0.14);
+  z-index: 20;
+  transition: transform 0.15s ease, background-color 0.2s ease;
+}
+
+.mood-toggle:hover {
+  background-color: rgba(255, 252, 246, 0.98);
+  transform: translateY(-2px);
+}
+
+.mood-toggle:active {
+  transform: scale(0.95);
+}
 
 /* iPad / tablet screens */
 @media (max-width: 1024px) {
@@ -240,13 +300,29 @@ html, body {
     width: clamp(54px, 8.5vw, 84px);
     height: clamp(54px, 8.5vw, 84px);
   }
+    .mood-toggle {
+    top: calc(max(12px, env(safe-area-inset-top)) + clamp(46px, 14vw, 62px) + 10px);
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 7px 14px;
+    font-size: 0.85rem;
+  }
+
+  .mood-toggle:hover {
+    transform: translateX(-50%) translateY(-1px);
+  }
+
+  .mood-toggle:active {
+    transform: translateX(-50%) scale(0.95);
+  }
+
 }
 
 /* iPhone / narrow vertical screens */
 @media (max-width: 640px) {
   .room {
     background-image:
-      url("assets/Background/room-bg-mobile.webp"),
+      url("assets/Background/room-bg-mobile.webp");
     background-position: center bottom;
   }
 

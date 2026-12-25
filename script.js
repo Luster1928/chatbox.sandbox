@@ -215,3 +215,44 @@ avatarImg.addEventListener("click", () => {
     setMood(STAGE_MAP.idle);
   }, 3800);
 });
+// 6) TIME-OF-DAY ROOM GLOW TOGGLE
+const moodOverlay = document.getElementById("mood-overlay");
+const moodToggle = document.getElementById("mood-toggle");
+
+const TIME_MODES = [
+  {
+    name: "day",
+    label: "☀️ Day",
+    className: "",
+    reply: "Bright and sunlit again!"
+  },
+  {
+    name: "sunset",
+    label: "🌇 Sunset",
+    className: "sunset",
+    reply: "Ooh, golden hour feels so warm."
+  },
+  {
+    name: "night",
+    label: "🌙 Night",
+    className: "night",
+    reply: "Cozy twilight mode, nice and peaceful."
+  }
+];
+
+let currentModeIndex = 0;
+
+moodToggle.addEventListener("click", () => {
+  currentModeIndex = (currentModeIndex + 1) % TIME_MODES.length;
+  const mode = TIME_MODES[currentModeIndex];
+
+  moodOverlay.classList.remove("sunset", "night");
+  if (mode.className) {
+    moodOverlay.classList.add(mode.className);
+  }
+  moodToggle.textContent = mode.label;
+
+  if (!isBusy) {
+    showSpeech(mode.reply, 3200);
+  }
+});

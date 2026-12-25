@@ -15,6 +15,13 @@
 </head>
 <body>
   <main class="room">
+        <!-- Subtle full-room lighting filter (Day / Sunset / Night) -->
+    <div id="mood-overlay" class="mood-overlay" aria-hidden="true"></div>
+
+    <!-- Top-left Time-of-Day pill button -->
+    <button type="button" id="mood-toggle" class="mood-toggle" aria-label="Change room lighting">
+      ☀️ Day
+    </button>
         <!-- Floating icon dock in the top-right corner -->
     <nav class="icon-dock" aria-label="Room actions">
       <button type="button" class="icon-btn" data-action="shortcake" title="Snack break" aria-label="Snack break">
@@ -42,7 +49,7 @@
       <img
         id="avatar-img"
         class="avatar-img"
-        src="assets/MuseGIF/newspaper.gif"
+        src="assets/MuseGIF/newspaper.webp"
         alt="Muse in the cozy room"
       />
     </div>
