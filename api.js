@@ -1,8 +1,8 @@
 // =========================================
 // SWITCHBOARD (change these later when ready)
 // =========================================
-const USE_LIVE_API = false;
-const API_ENDPOINT = ""; // Future Cloudflare Worker URL goes here
+const USE_LIVE_API = true;
+const API_ENDPOINT = "https://cozy-room-chat.yoppi.workers.dev";
 
 // Muse's practice notepad of keyword replies
 const KEYWORD_REACTIONS = [
