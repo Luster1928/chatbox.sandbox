@@ -41,12 +41,31 @@ html, body {
   width: auto;
   object-fit: contain;
   user-select: none;
-    filter: drop-shadow(0 14px 20px rgba(105, 70, 38, 0.30));
+  pointer-events: auto;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  filter: drop-shadow(0 14px 20px rgba(105, 70, 38, 0.30));
   transition: transform 0.2s ease;
+}
+
+.avatar-img:hover {
+  transform: scale(1.03);
+}
+
+.avatar-img:active {
+  transform: scale(0.96);
 }
 
 .avatar-img.facing-left {
   transform: scaleX(-1);
+}
+
+.avatar-img.facing-left:hover {
+  transform: scaleX(-1) scale(1.03);
+}
+
+.avatar-img.facing-left:active {
+  transform: scaleX(-1) scale(0.96);
 }
 
 /* Cozy responsive speech bubble right above Muse's head */

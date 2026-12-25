@@ -17,7 +17,8 @@ const AVATARS = {
   walk: "assets/MuseGIF/walk.webp",
   tea: "assets/MuseGIF/tea.webp",
   hug: "assets/MuseGIF/hug.webp",
-  guide: "assets/MuseGIF/guide.webp"
+  guide: "assets/MuseGIF/guide.webp",
+  pet: "assets/MuseGIF/pet.webp"
 };
 
 // 2) STAGE CUE SHEET
@@ -192,3 +193,25 @@ iconButtons.forEach((button) => {
   });
 });
 
+// 5) TAP / CLICK TO PET MUSE
+const PET_REPLIES = [
+  "Hehe, that feels so cozy!",
+  "Aww, gentle headpats! Thank you!",
+  "*happy wiggle* Best part of my day!",
+  "Warm and comfy, thank you for the pats!"
+];
+
+avatarImg.addEventListener("click", () => {
+  clearTimeout(moodTimer);
+  isBusy = true;
+  avatarImg.classList.remove("facing-left");
+
+  const randomReply = PET_REPLIES[Math.floor(Math.random() * PET_REPLIES.length)];
+  setMood("pet");
+  showSpeech(randomReply, 3800);
+
+  moodTimer = setTimeout(() => {
+    isBusy = false;
+    setMood(STAGE_MAP.idle);
+  }, 3800);
+});
