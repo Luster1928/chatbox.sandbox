@@ -1,10 +1,10 @@
 # Muse's Cozy Room
 
- [assets/Art/preview.png]
-
 A cozy, interactive 2D room web app built as a personal learning project with HTML, CSS, and JavaScript. Stop by, say hello to Muse, pat her head, switch the room lighting, or click the little pixel icons for a warm reaction.
 
 **Live demo:** [https://luster1928.github.io/chatbox.sandbox/](https://luster1928.github.io/chatbox.sandbox/)
+
+<img width="2557" height="1267" alt="preview" src="https://github.com/user-attachments/assets/11511565-5b1f-470d-a0b1-341c9b57c023" />
 
 ## Features
 
