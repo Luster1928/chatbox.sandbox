@@ -38,4 +38,4 @@ chatbox.sandbox/
 
 ## About the Avatar
 
-This site is an AI-assisted creative practice sandbox to learn how personal websites, animations, and lightweight AI chat fit together. It uses Meta's **Muse** avatar.
+This site is a personal, AI-assisted learning project — a little sandbox for exploring how websites, animations, and lightweight AI chat fit together. The character is based on Meta's Muse avatar. This is an unofficial fan-made project, created for fun and practice only; it is not affiliated with or endorsed by Meta, and nothing here is for sale.
