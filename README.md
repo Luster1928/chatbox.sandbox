@@ -1,34 +1,41 @@
-# Cozy Room (chatbox.sandbox)
+# Muse's Cozy Room
 
-My very first web project! A cozy, interactive 2D room built with plain HTML, CSS, and JavaScript where **Muse** reads the newspaper, sips tea, wanders around, and reacts to your messages with animations and a floating speech bubble.
+ [assets/Art/preview.png]
 
-**Live demo:** https://luster1928.github.io/chatbox.sandbox/
+A cozy, interactive 2D room web app built as a personal learning project with HTML, CSS, and JavaScript. Stop by, say hello to Muse, pat her head, switch the room lighting, or click the little pixel icons for a warm reaction.
 
-## What's Inside
-- **2D Cozy Room Interface:** Full-screen sunlit cherry-blossom room with a slim floating message bar (works on desktop, iPad, and iPhone).
-- **Floating Speech Bubble:** Muse replies right above its head instead of in a scrolling chat log.
-- **Reactive GIF Moods:** 12 custom animations in `assets/MuseGIF/` (idle newspaper reading, laptop typing, dashing when you hit Send, gentle roaming with `walk.gif`, tea breaks, and keyword reactions like `heart.gif`, `bow.gif`, `idea.gif`, `hug.gif`, `guide.gif`, `wave.gif`, and `excited.gif`).
-- **Warm Sun-Kissed Grading:** Subtle CSS filter and tinted shadows so Muse blends naturally into the sunlit room.
-- **App-Style Shortcut:** Supports iOS **Add to Home Screen** with a custom `icon.png` and full-screen display.
+**Live demo:** [https://luster1928.github.io/chatbox.sandbox/](https://luster1928.github.io/chatbox.sandbox/)
 
-## Try Saying...
-- `"hi"` or `"hello"` (waves!)
-- `"thank you"` or `"cute"` (hearts!)
-- `"hug"` or `"miss you"` (warm hug!)
-- `"tea"` or `"break"` (tea time!)
-- `"idea"` or `"suggestion"` (thinking pose!)
-- `"help"` or `"guide"` (tour pose!)
-- `"bye"` or `"sorry"` (polite bow!)
+## Features
 
-## Built With
-- HTML, CSS, and vanilla JavaScript
-- VS Code + Live Preview
-- Hosted on GitHub Pages
+- **Responsive Cozy Room:** Separate desktop (`room-bg.webp`) and portrait mobile (`room-bg-mobile.webp`) backgrounds with adaptive sizing across PC, iPad, and iPhone.
+- **Optimized WebP Assets:** Lightweight desktop/mobile rooms, animated WebP Muse sprites with preserved alpha transparency and original crisp colors, and a resized `512×512` app icon for fast loading.
+- **Live AI Chat :** Talks through a clean, separated API layer backed by a serverless proxy with a built-in practice-mode fallback. Muse replies in a calm, gentle companion personality who loves warm matcha and cozy headpats.
+- **5 Clickable Pixel Icon Buttons:** Transparent 16-bit floating buttons in the corner—`shortcake`, `gift`, `mail`, `hourcandle`, and `lightbulb`—each triggering a custom cozy message and matching animation.
+- **Tap/Click-to-Pet Muse:** Click or tap directly on Muse to play her gentle `pet.webp` animation with a subtle squish and randomized cozy replies.
+- **Day / Sunset / Night Glow Toggle:** Pure-code lighting overlay (no extra image files) that smoothly shifts the room between sunlit **Day**, golden-peach **Sunset**, and soft twilight **Night**.
+- **Ambient Room Life:** Muse gently strolls across the open floor, sips tea, reads her newspaper, and reacts as you type.
+
+## Project Structure
+
+```text
+chatbox.sandbox/
+├── assets/
+│   ├── Art/          # App icon (512×512 icon.png) and character art
+│   ├── Background/   # Desktop & mobile cozy room WebP backgrounds
+│   ├── Icons/        # 5 transparent 16-bit room action icons
+│   └── MuseGIF/      # Animated WebP sprites (including pet.webp)
+├── index.html        # Page structure and preload hints
+├── styles.css        # Responsive layout, speech bubble, and lighting glow
+├── api.js            # Chat layer (practice mode & live AI switchboard)
+├── script.js         # Room animations, icon reactions, pet & lighting logic
+└── README.md
+```
+
+## Credits
+
+- Room action pixel icons from **PIXEL GROVE** by `@Goemon_Tokyo` (CC0 1.0).
 
 ## About the Avatar
-This first public prototype uses a customized Muse from Meta as a friendly AI-assisted avatar while I learn web development. 
 
-## Next Ideas
-- Add click/tap-to-pet reactions on Muse
-- Add subtle drifting cherry blossom petals
-- Separate message handling into `api.js` and connect a real AI API through a serverless proxy (no secret keys in client-side code!)
+This site is an AI-assisted creative practice sandbox to learn how personal websites, animations, and lightweight AI chat fit together. It uses Meta's **Muse** avatar.
